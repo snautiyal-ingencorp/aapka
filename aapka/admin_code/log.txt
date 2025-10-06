@@ -1,0 +1,15 @@
+NULL
+INSERT INTO lab_test_timeslots(lab_id, test_id,date,start_time,is_active,week_days) VALUES ('6', '-1',NULL, '16:04','1','')
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL
+NULL

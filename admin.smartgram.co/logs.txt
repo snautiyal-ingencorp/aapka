@@ -1,0 +1,4 @@
+test
+test
+UPDATE users SET balance=(balance+80) WHERE id =  114
+test

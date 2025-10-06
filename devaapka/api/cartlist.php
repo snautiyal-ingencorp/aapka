@@ -1,0 +1,92 @@
+<?php
+header('Access-Control-Allow-Origin: *');
+header("Content-Type: application/json");
+header("Expires: 0");
+header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
+header("Cache-Control: no-store, no-cache, must-revalidate");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+
+include_once('../includes/crud.php');
+
+$db = new Database();
+$db->connect();
+
+if (empty($_POST['user_id'])) {
+    $response['success'] = false;
+    $response['message'] = "User Id is Empty";
+    print_r(json_encode($response));
+    return false;
+}
+$user_id = $db->escapeString($_POST['user_id']);
+
+$sql="SELECT * FROM users WHERE id='$user_id'";
+$db->sql($sql);
+$res=$db->getResult();
+
+$userRole="";
+if($db->numRows($res)){
+    foreach($res as $row){
+        $userRole=$row['type'];
+    }
+}
+
+
+$sql = "SELECT *,cart.id AS id FROM cart,products WHERE cart.product_id=products.id AND cart.user_id='$user_id'";
+$db->sql($sql);
+$res = $db->getResult();
+$num = $db->numRows($res);
+if($num>=1){
+    $sum = 0;
+    foreach ($res as $row) {
+        $temp['id'] = $row['product_id'];
+        
+        $temp['mrp']=$row['mrp'];
+        if($userRole=='URBAN-MITRA'){
+            $temp['price'] = $row['umitra_price'];
+        }else if($userRole=='RURAL-GRAMIN'){
+            $temp['price'] = $row['rgramin_price'];
+        }else{
+            $temp['price'] = $row['price'];
+        }
+        
+        $sum += $temp['price']* $row['quantity'];
+        $temp['product_name'] = $row['product_name'];
+        $temp['quantity'] = $row['quantity'];
+        $temp['brand'] = $row['brand'];
+        $temp['description'] = $row['description'];
+        if(empty($row['image'])){
+            $productImageSql="SELECT * FROM product_images WHERE product_id=".$row['product_id']." ORDER BY id LIMIT 1";
+            $db->sql($productImageSql);
+            $imgRes = $db->getResult();
+            
+            if(!empty($imgRes)){
+                $row['image']=$imgRes[0]['image'];
+            }
+        }
+        if($row['image']!=""){
+           $temp['image'] = DOMAIN_URL . $row['image'];
+        }else{
+            $temp['image']=null;
+        }
+        $rows[] = $temp;
+    }
+    
+    $responseData=[];
+    $responseData['total_items']=$num;
+    $responseData['total_price']=$sum;
+    $responseData['data']=$rows;
+    $response['success'] = true;
+    $response['message'] = "Cart listed Successfully";
+    $response['data'] = $responseData;
+    
+    print_r(json_encode($response));
+}
+else{
+    $response['success'] = false;
+    $response['message'] = "Products Not Found in Cart";
+    print_r(json_encode($response));
+}
+
+
+?>

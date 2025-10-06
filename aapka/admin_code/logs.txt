@@ -1,0 +1,5 @@
+art
+SELECT hospital_doctor_bookings.*,hospitals.hospital_name FROM hospital_doctor_bookings LEFT JOIN hospitals ON hospital_doctor_bookings.hospital_id=hospitals.id WHERE hospital_doctor_bookings.id=13
+art
+SELECT hospital_doctor_bookings.*,hospitals.hospital_name FROM hospital_doctor_bookings LEFT JOIN hospitals ON hospital_doctor_bookings.hospital_id=hospitals.id WHERE hospital_doctor_bookings.id=12
+SELECT hospital_doctor_bookings.*,hospitals.hospital_name FROM hospital_doctor_bookings LEFT JOIN hospitals ON hospital_doctor_bookings.hospital_id=hospitals.id WHERE hospital_doctor_bookings.id=11

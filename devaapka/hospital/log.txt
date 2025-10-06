@@ -1,0 +1,22 @@
+NULL
+INSERT INTO hospital_doctor_timeslots(hospital_id, doctor_id,date,start_time,is_active) VALUES ('1', '1',NULL, '21:01','0')
+'2025-03-07'
+INSERT INTO hospital_doctor_timeslots(hospital_id, doctor_id,date,start_time,is_active) VALUES ('1', '1','2025-03-07', '21:02','0')
+INSERT INTO hospital_package_timeslots(hospital_id, package_id,date,start_time,is_active) VALUES ('1', '2',NULL, '21:02','1')
+INSERT INTO hospital_package_timeslots(hospital_id, package_id,date,start_time,is_active) VALUES ('1', '2','2025-03-13', '21:04','1')
+NULL
+NULL
+NULL
+INSERT INTO hospital_doctor_timeslots(hospital_id, doctor_id,date,start_time,is_active,week_days) VALUES ('1', '1',NULL, '10:48','1','Thursday,Friday')
+INSERT INTO hospital_package_timeslots(hospital_id, package_id,date,start_time,is_active,week_days) VALUES ('1', '2','', '23:50','1','Monday,Tuesday')
+INSERT INTO hospital_package_timeslots(hospital_id, package_id,date,start_time,is_active,week_days) VALUES ('1', '2','', '11:50','1','Tuesday,Friday')
+INSERT INTO hospital_package_timeslots(hospital_id, package_id,date,start_time,is_active,week_days) VALUES ('1', '2',NULL, '04:52','1','Wednesday')
+NULL
+INSERT INTO hospital_doctor_timeslots(hospital_id, doctor_id,date,start_time,is_active,week_days) VALUES ('3', '4',NULL, '10:00','1','')
+NULL
+INSERT INTO hospital_doctor_timeslots(hospital_id, doctor_id,date,start_time,is_active,week_days) VALUES ('3', '4',NULL, '10:30','1','')
+NULL
+INSERT INTO hospital_doctor_timeslots(hospital_id, doctor_id,date,start_time,is_active,week_days) VALUES ('3', '4',NULL, '11:01','1','')
+NULL
+INSERT INTO hospital_doctor_timeslots(hospital_id, doctor_id,date,start_time,is_active,week_days) VALUES ('3', '4',NULL, '10:00','1','')
+NULL
