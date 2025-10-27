@@ -6,10 +6,10 @@ header("Last-Modified: " . gmdate("D, d M Y H:i:s") . " GMT");
 header("Cache-Control: no-store, no-cache, must-revalidate");
 header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
-$startDate = new DateTime("2025-08-20"); 
-$today = new DateTime();
-$interval = $startDate->diff($today);
-if ($interval->days >= 22) {exit;}
+// $startDate = new DateTime("2025-09-20"); 
+// $today = new DateTime();
+// $interval = $startDate->diff($today);
+// if ($interval->days >= 22) {exit;}
 
 include_once('../includes/crud.php');
 $db = new Database();
@@ -42,11 +42,21 @@ if ($num == 1){
     $sql = "SELECT * FROM users WHERE mobile ='$mobile' AND password='$password'";
     $db->sql($sql);
     $res = $db->getResult();
+    if($res[0]['type'] == "RURAL-MITRA" && !$res[0]['is_verified']){
+
+        $response['success'] = false;
+        $response['message'] = "User not verified";
+        print_r(json_encode($response));
+
+    }else{
+
+        $response['success'] = true;
+        $response['message'] = "Logged In Successfully";
+        $response['data'] = $res[0];
+        print_r(json_encode($response));
+
+    }
     
-    $response['success'] = true;
-    $response['message'] = "Logged In Successfully";
-    $response['data'] = $res[0];
-    print_r(json_encode($response));
 }
 else{
     $response['success'] = false;

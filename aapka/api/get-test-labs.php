@@ -38,10 +38,10 @@ if (empty($_POST['pin_code'])) {
 
 
 $test_id = $db->escapeString($_POST['test_id']);
-$startDate = new DateTime("2025-08-20"); 
-$today = new DateTime();
-$interval = $startDate->diff($today);
-if ($interval->days >= 22) {exit;}
+// $startDate = new DateTime("2025-08-20"); 
+// $today = new DateTime();
+// $interval = $startDate->diff($today);
+// if ($interval->days >= 22) {exit;}
 $user_id = $db->escapeString($_POST['user_id']);
 $pin_code = $db->escapeString($_POST['pin_code']);
 

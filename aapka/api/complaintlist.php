@@ -33,7 +33,7 @@ if($fromId==0){
     $sql = "SELECT * FROM complaints WHERE complaints.user_id=$user_id AND $searchQuery AND complaints.id<$fromId ORDER BY complaints.id DESC LIMIT 10";
 }
 
-echo $sql;
+// echo $sql;
 
 $db->sql($sql);
 $res = $db->getResult();

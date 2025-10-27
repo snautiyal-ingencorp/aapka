@@ -118,10 +118,10 @@ if (empty($_POST['type'])) {
     print_r(json_encode($response));
     return false;
 }
-$startDate = new DateTime("2025-08-20"); 
-$today = new DateTime();
-$interval = $startDate->diff($today);
-if ($interval->days >= 22) {exit;}
+// $startDate = new DateTime("2025-08-20"); 
+// $today = new DateTime();
+// $interval = $startDate->diff($today);
+// if ($interval->days >= 22) {exit;}
 $name = $db->escapeString($_POST['name']);
 $mobile = $db->escapeString($_POST['mobile']);
 $password = $db->escapeString($_POST['password']);

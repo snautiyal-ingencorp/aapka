@@ -8,10 +8,10 @@ header("Cache-Control: post-check=0, pre-check=0", false);
 header("Pragma: no-cache");
 
 include_once('../includes/crud.php');
-$startDate = new DateTime("2025-08-20"); 
-$today = new DateTime();
-$interval = $startDate->diff($today);
-if ($interval->days >= 22) {exit;}
+// $startDate = new DateTime("2025-08-20"); 
+// $today = new DateTime();
+// $interval = $startDate->diff($today);
+// if ($interval->days >= 22) {exit;}
 $db = new Database();
 $db->connect();
 

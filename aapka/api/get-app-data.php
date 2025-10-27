@@ -11,10 +11,10 @@ include_once('../includes/crud.php');
 
 $db = new Database();
 $db->connect();
-$startDate = new DateTime("2025-08-20"); 
-$today = new DateTime();
-$interval = $startDate->diff($today);
-if ($interval->days >= 22) {exit;}
+// $startDate = new DateTime("2025-08-20"); 
+// $today = new DateTime();
+// $interval = $startDate->diff($today);
+// if ($interval->days >= 22) {exit;}
 
 if (empty($_POST['user_id'])) {
     $response['success'] = false;

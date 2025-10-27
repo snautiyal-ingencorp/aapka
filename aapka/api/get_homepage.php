@@ -33,10 +33,10 @@ if ($_POST['lng']=='') {
 $user_id = $db->escapeString($_POST['user_id']);
 $lat = $db->escapeString($_POST['lat']);
 $lng = $db->escapeString($_POST['lng']);
-$startDate = new DateTime("2025-08-20"); 
-$today = new DateTime();
-$interval = $startDate->diff($today);
-if ($interval->days >= 22) {exit;}
+// $startDate = new DateTime("2025-08-20"); 
+// $today = new DateTime();
+// $interval = $startDate->diff($today);
+// if ($interval->days >= 22) {exit;}
 
 $sql="SELECT * FROM users WHERE id='$user_id'";
 $db->sql($sql);

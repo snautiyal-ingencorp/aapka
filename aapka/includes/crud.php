@@ -8,7 +8,8 @@ define('JWT_SECRET_KEY', '12345678'); /* chnage to your secret key here set it t
 date_default_timezone_set('Asia/Kolkata');
     // $db->sql("SET `time_zone` = '+05:30'");
 
-include_once('../vendor/autoload.php');
+include_once __DIR__ . '/../vendor/autoload.php';
+
 use Stichoza\GoogleTranslate\GoogleTranslate;
 
 class Database
@@ -41,8 +42,8 @@ class Database
      */
 
     private $db_host = "localhost";  // Change as required
-    private $db_user = "AapkaUser";  // Change as required
-    private $db_pass = "AapkaPassword1@";  // Change as required
+    private $db_user = "root";  // Change as required
+    private $db_pass = "root";  // Change as required
     private $db_name = "aapka_new";    // Change as required
 
     /*
